@@ -11,3 +11,9 @@ build/
 *.egg-info/
 .coverage
 .hypothesis/
+
+*$py.class
+target/
+htmlcov/
+.venv/
+venv/

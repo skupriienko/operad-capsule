@@ -1,6 +1,6 @@
 [package]
 name = "operad_capsule_core"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 license = "Apache-2.0"
 description = "Pure Safe Rust cryptographic worker for operad-capsule (SHA-256, HMAC-SHA256, WOTS chain, Merkle)."

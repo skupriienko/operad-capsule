@@ -2,6 +2,11 @@
 
 All notable changes to `operad-capsule` will be documented in this file.
 
+## [0.1.1] - 2026-12-12
+
+### Changed
+- Standardized CI matrix, packaging floors, 5-tier smoke tests, and release hygiene.
+
 ## [0.1.0] - 2026-12-10
 
 ### Added

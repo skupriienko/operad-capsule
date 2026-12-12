@@ -154,7 +154,7 @@ def build_capsule(
     levels = _build_levels([lf.leaf_hash for lf in leaves], prefer_rust=prefer_rust)
     root_hash = levels[-1][0]
     return MerkleCapsule(
-        format_version="0.1.0",
+        format_version="0.1.1",
         root_hash=root_hash,
         leaves=tuple(leaves),
         metadata=dict(metadata or {}),
