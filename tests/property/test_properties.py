@@ -31,7 +31,9 @@ def test_prop_rust_python_sha256_parity(data: bytes) -> None:
 
 @given(
     st.dictionaries(
-        keys=st.text(min_size=1, max_size=12, alphabet=st.characters(min_codepoint=97, max_codepoint=122)),
+        keys=st.text(
+            min_size=1, max_size=12, alphabet=st.characters(min_codepoint=97, max_codepoint=122)
+        ),
         values=st.integers(min_value=-1000, max_value=1000),
         min_size=1,
         max_size=8,

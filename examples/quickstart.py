@@ -31,7 +31,9 @@ def main() -> None:
     print("Wiring valid:", report.valid, "trust:", report.effective_trust_tier)
 
     # 2. BWI-325 Merkle-Envelope: build capsule and selectively redact sensitive keys
-    capsule = build_capsule({"wiring_digest": report.wiring_digest, "internal_note": "confidential"})
+    capsule = build_capsule(
+        {"wiring_digest": report.wiring_digest, "internal_note": "confidential"}
+    )
     redacted = redact_capsule(capsule, {"wiring_digest"})
     print("Capsule verify:", verify_capsule_envelope(redacted).to_dict())
 

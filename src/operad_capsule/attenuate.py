@@ -212,9 +212,7 @@ def verify_token(
         if cav.kind == "max_trust_tier" and "trust_tier" in ctx:
             if trust_rank(str(ctx["trust_tier"])) > trust_rank(str(cav.value)):
                 caveat_ok = False
-                errors.append(
-                    f"Context trust_tier {ctx['trust_tier']} exceeds max {cav.value}."
-                )
+                errors.append(f"Context trust_tier {ctx['trust_tier']} exceeds max {cav.value}.")
         elif cav.kind == "allowed_ops" and "op" in ctx:
             allowed = {str(x) for x in cav.value}
             if str(ctx["op"]) not in allowed:
@@ -234,9 +232,7 @@ def verify_token(
             and not str(ctx["scope"]).startswith(str(cav.value))
         ):
             caveat_ok = False
-            errors.append(
-                f"Scope {ctx['scope']!r} does not start with {cav.value!r}."
-            )
+            errors.append(f"Scope {ctx['scope']!r} does not start with {cav.value!r}.")
 
     return TokenVerifyResult(
         valid=sig_valid and caveat_ok,

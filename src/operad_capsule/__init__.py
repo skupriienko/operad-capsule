@@ -35,7 +35,7 @@ from .wiring import (
     verify_wiring,
 )
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 BWI_LINEAGE: dict[str, dict[str, str]] = {
     "BWI-324": {

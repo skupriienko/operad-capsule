@@ -43,3 +43,8 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | operad-capsule-
 
 - Pure Safe Rust core (`#![forbid(unsafe_code)]`, 0 external crates) with automatic Python fallback.
 - 5-tier test suite (`tests/unit`, `tests/integration`, `tests/property`, `tests/fuzz`, `tests/mutation`) verified with `pytest`, `ruff`, `mypy --strict`, and `cargo test`.
+
+## When NOT to Use
+
+- Do **not** use `operad-capsule` as a general-purpose TLS/PKI replacement for network transport encryption.
+- Do **not** use `operad-capsule` when stateful multi-round key-exchange protocols (e.g., Noise/Signal) are required instead of stateless one-time WOTS+ capsules.

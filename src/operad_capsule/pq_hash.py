@@ -12,7 +12,7 @@ from .rust_core import sha256_hex, wots_chain_hex
 
 WOTS_W = 16
 WOTS_L1 = 64  # 256-bit digest / 4 bits per nibble
-WOTS_L2 = 3   # max checksum = 64 * 15 = 960 < 16^3 = 4096
+WOTS_L2 = 3  # max checksum = 64 * 15 = 960 < 16^3 = 4096
 WOTS_LEN = WOTS_L1 + WOTS_L2  # 67 chains
 
 

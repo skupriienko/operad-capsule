@@ -76,8 +76,12 @@ def test_wiring_valid_and_compose() -> None:
         inputs=(PortSpec("artifact", "Any", "dimensionless", "T1"),),
     )
     left = OperadPipeline("left", (ingest,), ())
-    right = OperadPipeline("right", (planner, sink), (WireEdge("planner", "plan", "sink", "artifact"),))
-    composed = compose_operads("full", left, right, (WireEdge("ingest", "clean", "planner", "ctx"),))
+    right = OperadPipeline(
+        "right", (planner, sink), (WireEdge("planner", "plan", "sink", "artifact"),)
+    )
+    composed = compose_operads(
+        "full", left, right, (WireEdge("ingest", "clean", "planner", "ctx"),)
+    )
     rep = verify_wiring(composed)
     assert rep.valid is True
     assert rep.topo_order == ("ingest", "planner", "sink")
@@ -163,7 +167,13 @@ def test_monotone_attenuator_narrowing_and_widening() -> None:
     ok = verify_token(
         narrow,
         secret,
-        context={"trust_tier": "T1", "op": "verify", "budget": 40, "now": 1400, "scope": "oss/operad/src/a.py"},
+        context={
+            "trust_tier": "T1",
+            "op": "verify",
+            "budget": 40,
+            "now": 1400,
+            "scope": "oss/operad/src/a.py",
+        },
     )
     assert ok.valid is True
 

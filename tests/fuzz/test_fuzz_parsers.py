@@ -8,7 +8,11 @@ from operad_capsule.mcp_server import handle_jsonrpc_request
 
 
 def test_fuzz_malformed_capsule_envelopes() -> None:
-    for bad in ({}, {"root_hash": "abc", "leaves": []}, {"root_hash": "00" * 32, "leaves": {"k": "bad"}}):
+    for bad in (
+        {},
+        {"root_hash": "abc", "leaves": []},
+        {"root_hash": "00" * 32, "leaves": {"k": "bad"}},
+    ):
         res = verify_capsule_envelope(bad)  # type: ignore[arg-type]
         assert res.valid is False
 

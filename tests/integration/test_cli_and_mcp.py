@@ -24,15 +24,21 @@ def test_cli_wire_capsule_pq_token_roundtrip(tmp_path: Path, capsys: object) -> 
                     {
                         "node_id": "src",
                         "inputs": [],
-                        "outputs": [{"name": "out", "dtype": "json", "unit": "tokens", "trust_tier": "T2"}],
+                        "outputs": [
+                            {"name": "out", "dtype": "json", "unit": "tokens", "trust_tier": "T2"}
+                        ],
                     },
                     {
                         "node_id": "dst",
-                        "inputs": [{"name": "in", "dtype": "json", "unit": "tokens", "trust_tier": "T1"}],
+                        "inputs": [
+                            {"name": "in", "dtype": "json", "unit": "tokens", "trust_tier": "T1"}
+                        ],
                         "outputs": [],
                     },
                 ],
-                "edges": [{"src_node": "src", "src_port": "out", "dst_node": "dst", "dst_port": "in"}],
+                "edges": [
+                    {"src_node": "src", "src_port": "out", "dst_node": "dst", "dst_port": "in"}
+                ],
             }
         ),
         encoding="utf-8",

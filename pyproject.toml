@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "operad-capsule"
-version = "0.1.1"
+version = "0.1.2"
 description = "Cryptographic operadic pipeline composition, salted-leaf Merkle redaction capsules, Winternitz PQ hash signatures, and monotone capability attenuation."
 readme = "README.md"
 authors = [
@@ -82,6 +82,18 @@ pythonpath = ["src"]
 python_files = ["test_*.py"]
 addopts = "-W error"
 markers = ["fuzz_long: long-running fuzzing"]
+
+[tool.mutmut]
+paths_to_mutate = [
+    "src/operad_capsule/wiring.py",
+    "src/operad_capsule/merkle.py",
+    "src/operad_capsule/pq_hash.py",
+    "src/operad_capsule/attenuate.py",
+]
+tests_dir = ["tests/"]
+also_copy = ["pyproject.toml", "README.md", "LICENSE", "NOTICE", "examples/", "src/operad_capsule/"]
+pytest_add_cli_args = ["-p", "no:randomly", "-p", "no:cacheprovider"]
+pytest_add_cli_args_test_selection = ["-m", "not fuzz_long"]
 
 [tool.ruff]
 line-length = 100

@@ -22,12 +22,7 @@ def compute_leaf_hash(key: str, salt_hex: str, value: Any) -> str:
     """Compute domain-separated salted leaf hash: SHA256(0x00 || key || 0x00 || salt || 0x00 || json)."""
     salt_bytes = bytes.fromhex(salt_hex)
     payload = (
-        b"\x00"
-        + key.encode("utf-8")
-        + b"\x00"
-        + salt_bytes
-        + b"\x00"
-        + canonical_json_bytes(value)
+        b"\x00" + key.encode("utf-8") + b"\x00" + salt_bytes + b"\x00" + canonical_json_bytes(value)
     )
     return sha256_hex(payload, prefer_rust=False)
 
