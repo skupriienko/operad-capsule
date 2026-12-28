@@ -53,12 +53,13 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | operad-capsule-
 
 See [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md) for the ecosystem comparison matrix.
 
-| Dimension | `operad-capsule` | Ad-hoc Scripts | Heavyweight Platforms | Manual Workflow |
-| :--- | :---: | :---: | :---: | :---: |
-| Offline deterministic execution | Yes | Partial | No (cloud/JVM) | No |
-| Zero heavyweight runtime deps | Yes | Yes | No | N/A |
-| Structured verification / tests | Yes | Rarely | Complex setup | Error-prone |
-| Local CI / reproducible output | Yes | Unreliable | Vendor-locked | Manual |
+| Dimension | `operad-capsule` | `in-toto` + Sigstore | `Catlab.jl` | Agda / Lean 4 Operads | JWT / OAuth2 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Colored-operad wiring (`T0..T3`) | Native | None | Native (GATs) | Machine-checked | None |
+| Selective-redaction Merkle capsule | Native (`.opcap.json`) | Full DSSE only | None | None | None |
+| Post-quantum hash sig (`WOTS+`, `w=16`) | Native (`pq_hash.py`) | Classical ECDSA | None | None | Classical RSA/ECDSA |
+| Offline monotone attenuation | Native (`attenuate.py`) | None | None | None | Online re-issue |
+| Zero heavyweight runtime deps | Yes (Python + Rust) | Go/OIDC/Rekor | Julia runtime | Proof assistant | IdP + crypto libs |
 
 ## When NOT to Use
 
