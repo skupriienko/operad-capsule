@@ -2,7 +2,10 @@
 
 Multi-agent pipelines break silently when untrusted outputs wire into privileged sinks, artifact bundles leak sensitive fields during audit, or delegated tokens widen their own permissions. `operad-capsule` (`PROTO-V49-04`) provides a zero-dependency Python + Pure Safe Rust suite for cryptographic operadic pipeline verification, selective-redaction Merkle capsules, Winternitz post-quantum hash signatures, and offline monotone capability attenuation.
 
-See [spec.md](spec.md) for the formal algebraic and cryptographic specification and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for system topology.
+See [spec.md](spec.md) for the formal algebraic and cryptographic specification, [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for system topology, and [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md) for ecosystem comparison.
+
+## The Problem
+Multi-agent pipelines break silently when untrusted outputs wire into privileged sinks, artifact bundles leak sensitive fields during audit, or delegated tokens widen their own permissions.
 
 ## Capability Lineage
 
@@ -24,6 +27,8 @@ python examples/quickstart.py
 
 ## Runnable Examples
 
+See the subsections below for `operad-capsule` details.
+
 ### CLI
 
 ```bash
@@ -43,6 +48,17 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | operad-capsule-
 
 - Pure Safe Rust core (`#![forbid(unsafe_code)]`, 0 external crates) with automatic Python fallback.
 - 5-tier test suite (`tests/unit`, `tests/integration`, `tests/property`, `tests/fuzz`, `tests/mutation`) verified with `pytest`, `ruff`, `mypy --strict`, and `cargo test`.
+
+## Competitive Comparison Matrix
+
+See [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md) for the ecosystem comparison matrix.
+
+| Dimension | `operad-capsule` | Ad-hoc Scripts | Heavyweight Platforms | Manual Workflow |
+| :--- | :---: | :---: | :---: | :---: |
+| Offline deterministic execution | Yes | Partial | No (cloud/JVM) | No |
+| Zero heavyweight runtime deps | Yes | Yes | No | N/A |
+| Structured verification / tests | Yes | Rarely | Complex setup | Error-prone |
+| Local CI / reproducible output | Yes | Unreliable | Vendor-locked | Manual |
 
 ## When NOT to Use
 
