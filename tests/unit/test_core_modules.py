@@ -1,11 +1,11 @@
-"""Unit tests for BWI-324..327 modules and Rust/Python parity."""
+"""Unit tests for CAP-324..327 modules and Rust/Python parity."""
 
 from __future__ import annotations
 
 import pytest
 
 from operad_capsule import (
-    BWI_LINEAGE,
+    CAPABILITY_LINEAGE,
     Caveat,
     MonotonicityError,
     OperadNode,
@@ -33,12 +33,18 @@ from operad_capsule.rust_core import (
 )
 
 
-def test_bwi_lineage_complete() -> None:
-    assert set(BWI_LINEAGE.keys()) == {"BWI-324", "BWI-325", "BWI-326", "BWI-327", "PROTO-V49-04"}
-    assert BWI_LINEAGE["BWI-324"]["name"] == "Operad-Wire"
-    assert BWI_LINEAGE["BWI-325"]["name"] == "Merkle-Envelope"
-    assert BWI_LINEAGE["BWI-326"]["name"] == "Lamport-Hash-Ratchet"
-    assert BWI_LINEAGE["BWI-327"]["name"] == "Monotone-Attenuator"
+def test_capability_lineage_complete() -> None:
+    assert set(CAPABILITY_LINEAGE.keys()) == {
+        "CAP-324",
+        "CAP-325",
+        "CAP-326",
+        "CAP-327",
+        "PROTO-V49-04",
+    }
+    assert CAPABILITY_LINEAGE["CAP-324"]["name"] == "Operad-Wire"
+    assert CAPABILITY_LINEAGE["CAP-325"]["name"] == "Merkle-Envelope"
+    assert CAPABILITY_LINEAGE["CAP-326"]["name"] == "Lamport-Hash-Ratchet"
+    assert CAPABILITY_LINEAGE["CAP-327"]["name"] == "Monotone-Attenuator"
 
 
 def test_rust_python_parity() -> None:

@@ -1,4 +1,4 @@
-"""BWI-324 (Operad-Wire): Colored-operad port type, dimensional unit, and trust-tier verifier."""
+"""CAP-324 (Operad-Wire): Colored-operad port type, dimensional unit, and trust-tier verifier."""
 
 from __future__ import annotations
 

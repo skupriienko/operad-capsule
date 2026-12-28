@@ -37,26 +37,26 @@ from .wiring import (
 
 __version__ = "0.1.2"
 
-BWI_LINEAGE: dict[str, dict[str, str]] = {
-    "BWI-324": {
+CAPABILITY_LINEAGE: dict[str, dict[str, str]] = {
+    "CAP-324": {
         "name": "Operad-Wire",
         "module": "operad_capsule.wiring",
         "role": "Colored-operad multi-input port type, dimensional unit, and trust-tier T0..T3 verifier",
         "prototype": "PROTO-V49-04",
     },
-    "BWI-325": {
+    "CAP-325": {
         "name": "Merkle-Envelope",
         "module": "operad_capsule.merkle",
         "role": "Salted-leaf Merkle tree .opcap.json capsule builder with selective leaf redaction",
         "prototype": "PROTO-V49-04",
     },
-    "BWI-326": {
+    "CAP-326": {
         "name": "Lamport-Hash-Ratchet",
         "module": "operad_capsule.pq_hash",
         "role": "Zero-dependency SHA-256 Winternitz One-Time Signature keygen, signing, and verification",
         "prototype": "PROTO-V49-04",
     },
-    "BWI-327": {
+    "CAP-327": {
         "name": "Monotone-Attenuator",
         "module": "operad_capsule.attenuate",
         "role": "Macaroon-style chained-HMAC offline capability tokens enforcing narrowing caveats",
@@ -71,7 +71,7 @@ BWI_LINEAGE: dict[str, dict[str, str]] = {
 }
 
 __all__ = [
-    "BWI_LINEAGE",
+    "CAPABILITY_LINEAGE",
     "CapabilityToken",
     "CapsuleLeaf",
     "CapsuleVerifyResult",

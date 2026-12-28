@@ -1,4 +1,4 @@
-"""BWI-326 (Lamport-Hash-Ratchet): Zero-dependency SHA-256 Winternitz One-Time Signature (w=16)."""
+"""CAP-326 (Lamport-Hash-Ratchet): Zero-dependency SHA-256 Winternitz One-Time Signature (w=16)."""
 
 from __future__ import annotations
 

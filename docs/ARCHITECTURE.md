@@ -7,10 +7,10 @@
 ```text
 CLI (operad-capsule) / MCP (operad-capsule-mcp) / Python SDK
   │
-  ├── wiring.py     (BWI-324 Operad-Wire: types, units, trust T0..T3, DAG)
-  ├── merkle.py     (BWI-325 Merkle-Envelope: salted-leaf .opcap.json & redaction)
-  ├── pq_hash.py    (BWI-326 Lamport-Hash-Ratchet: SHA-256 WOTS w=16)
-  └── attenuate.py  (BWI-327 Monotone-Attenuator: chained-HMAC caveats)
+  ├── wiring.py     (CAP-324 Operad-Wire: types, units, trust T0..T3, DAG)
+  ├── merkle.py     (CAP-325 Merkle-Envelope: salted-leaf .opcap.json & redaction)
+  ├── pq_hash.py    (CAP-326 Lamport-Hash-Ratchet: SHA-256 WOTS w=16)
+  └── attenuate.py  (CAP-327 Monotone-Attenuator: chained-HMAC caveats)
          │
          ▼
   rust_core/bridge.py (shell=False JSON-over-stdio, automatic Python fallback)

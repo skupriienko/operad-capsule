@@ -1,4 +1,4 @@
-"""BWI-325 (Merkle-Envelope): Salted-leaf Merkle tree .opcap.json capsule & selective redaction."""
+"""CAP-325 (Merkle-Envelope): Salted-leaf Merkle tree .opcap.json capsule & selective redaction."""
 
 from __future__ import annotations
 

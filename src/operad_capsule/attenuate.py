@@ -1,4 +1,4 @@
-"""BWI-327 (Monotone-Attenuator): Macaroon-style chained-HMAC offline capability tokens."""
+"""CAP-327 (Monotone-Attenuator): Macaroon-style chained-HMAC offline capability tokens."""
 
 from __future__ import annotations
 

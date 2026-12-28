@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from . import BWI_LINEAGE, __version__
+from . import CAPABILITY_LINEAGE, __version__
 from .attenuate import CapabilityToken, Caveat, attenuate_token
 from .merkle import build_capsule, redact_capsule, verify_capsule_envelope
 from .pq_hash import WotsSignature, wots_keygen, wots_sign, wots_verify
@@ -43,7 +43,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_lin = sub.add_parser("lineage", help="Show BWI-324..327 -> PROTO-V49-04 lineage.")
+    p_lin = sub.add_parser("lineage", help="Show CAP-324..327 -> PROTO-V49-04 lineage.")
     p_lin.add_argument("--json", action="store_true", dest="json_sub", help="Emit JSON.")
 
     p_doc = sub.add_parser("doctor", help="Check Rust worker and parity health.")
@@ -88,7 +88,7 @@ def main(argv: list[str] | None = None) -> int:
     as_json = bool(getattr(args, "json", False) or getattr(args, "json_sub", False))
 
     if args.command == "lineage":
-        _emit({"version": __version__, "lineage": BWI_LINEAGE}, as_json=as_json)
+        _emit({"version": __version__, "lineage": CAPABILITY_LINEAGE}, as_json=as_json)
         return 0
 
     if args.command == "doctor":
